@@ -1,4 +1,4 @@
-import { galleryItems } from './gallery-items.js';
+import galleryItems from './gallery-items.js';
 
 const galleryEl = document.querySelector('.gallery');
 const galleryMarkup = createGalleryMarkup(galleryItems);
