@@ -25,16 +25,20 @@ function onGalleryClick(e) {
     {
       onShow: () => {
         document.addEventListener('keydown', onEscKeyPress);
-        console.log('instance will be shown');
       },
       onClose: () => {
         document.removeEventListener('keydown', onEscKeyPress);
-        console.log('instance has been closed');
       },
     }
   );
 
   instance.show();
+
+  function onEscKeyPress(e) {
+    if (e.code === 'Escape') {
+      instance.close();
+    }
+  }
 }
 
 function createGalleryMarkup(items) {
@@ -43,10 +47,4 @@ function createGalleryMarkup(items) {
       return galleryItemTpl(item);
     })
     .join('');
-}
-
-function onEscKeyPress(e) {
-  if (e.code === 'Escape') {
-    console.log('Escape key pressed');
-  }
 }
